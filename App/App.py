@@ -353,6 +353,7 @@ class SettingsDialog(QDialog):
     def __init__(self, settings, parent=None):
         super().__init__(parent)
         self.settings = settings
+        self._custom_color = settings.get("color", "#01A2FF")
         self.setWindowTitle("ChatRoblox — Настройки")
         self.setMinimumWidth(460)
 
@@ -363,10 +364,17 @@ class SettingsDialog(QDialog):
         self.cmb_color = QComboBox()
         self.cmb_color.addItems(list(ROBLOX_COLORS.keys()))
         cur = settings.get("color", "#01A2FF")
+        matched = False
         for i, (_, v) in enumerate(ROBLOX_COLORS.items()):
-            if v.lower() == cur.lower():
+            if v != "CUSTOM" and v.lower() == cur.lower():
                 self.cmb_color.setCurrentIndex(i)
+                matched = True
                 break
+        if not matched:
+            self._custom_color = cur
+            self.cmb_color.setCurrentIndex(self.cmb_color.count() - 1)
+        self.cmb_color.currentIndexChanged.connect(self.on_color_changed)
+
         self.ed_room = QLineEdit(settings.get("room", DEFAULT_ROOM))
         self.ed_pass = QLineEdit(settings.get("pass", DEFAULT_PASS))
         self.ed_url = QLineEdit(settings.get("url", ""))
@@ -395,6 +403,14 @@ class SettingsDialog(QDialog):
         btns.addWidget(btn_cancel)
         lay.addLayout(btns)
 
+    def on_color_changed(self, idx):
+        if self.cmb_color.itemText(idx) == "Свой цвет (из палитры)...":
+            col = QColorDialog.getColor(QColor(self._custom_color), self, "Выберите цвет")
+            if col.isValid():
+                self._custom_color = col.name()
+            else:
+                self._custom_color = self.settings.get("color", "#01A2FF")
+
     def open_help(self, _):
         HelpDialog(self).exec()
 
@@ -405,7 +421,7 @@ class SettingsDialog(QDialog):
             return
         color = ROBLOX_COLORS.get(self.cmb_color.currentText(), "#01A2FF")
         if color == "CUSTOM":
-            color = self.settings.get("_custom_color", self.settings.get("color", "#01A2FF"))
+            color = self._custom_color
         self.settings["display"] = nick
         self.settings["color"] = color
         self.settings["room"] = self.ed_room.text().strip() or DEFAULT_ROOM
