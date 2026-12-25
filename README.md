@@ -36,15 +36,18 @@ ChatRoblox
 Для разработчиков (из исходного кода и сборка)
 
 1. Клонируйте репозиторий:bash
+
 git clone https://github.com/serezanet2/ChatRoblox.git
 cd ChatRoblox
-Используйте код с осторожностью.
+
 2. Установите зависимости, запустив Библиотеки.bat, или выполните в терминале:bash
+
 pip install PyQt6 pywin32 keyboard websockets qfluentwidgets qframelesswindow pyinstaller
-Используйте код с осторожностью.
+
 3. Для запуска из исходников выполните:bash
+
 python App/App.py
-Используйте код с осторожностью.
+
 4. Сборка исполняемых файлов (.exe):
 	• Сначала запустите App/Компилятор App.bat для создания ChatRoblox.exe.
 	• Переместите скомпилированный ChatRoblox.exe в папку installer/ и запустите installer/Компилятор Installer.bat для сборки итогового ChatRoblox_Setup.exe.
