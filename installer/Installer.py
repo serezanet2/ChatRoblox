@@ -243,7 +243,7 @@ class InstallerWindow(FramelessWindow):
             page
         )
         desc.setWordWrap(True)
-        version_info = CaptionLabel("Версия сборки: 1.0.0 (x64) • Windows 10/11", page)
+        version_info = CaptionLabel("Версия сборки: 1.0.1 (x64) • Windows 10/11", page)
 
         layout.addWidget(title)
         layout.addWidget(desc)
